@@ -3,19 +3,20 @@
 @section('title', 'Laporan & Statistik')
 
 @section('content')
-    <form method="GET" class="row mb-4">
-        <div class="col-md-4">
-            <label class="form-label">Tanggal Mulai</label>
-            <input type="date" name="tanggal_mulai" class="form-control" value="{{ $tanggalMulai }}">
-        </div>
-        <div class="col-md-4">
-            <label class="form-label">Tanggal Akhir</label>
-            <input type="date" name="tanggal_akhir" class="form-control" value="{{ $tanggalAkhir }}">
-        </div>
-        <div class="col-md-4 d-flex align-items-end">
-            <button type="submit" class="btn btn-primary"><i class="bi bi-funnel"></i> Filter</button>
-        </div>
-    </form>
+<form method="GET" class="row mb-4">
+    <div class="col-md-4">
+        <label class="form-label">Tanggal Mulai</label>
+        <input type="date" name="tanggal_mulai" class="form-control" value="{{ $tanggalMulai }}">
+    </div>
+    <div class="col-md-4">
+        <label class="form-label">Tanggal Akhir</label>
+        <input type="date" name="tanggal_akhir" class="form-control" value="{{ $tanggalAkhir }}">
+    </div>
+    <div class="col-md-4 d-flex align-items-end gap-2">
+        <button type="submit" class="btn btn-primary"><i class="bi bi-funnel"></i> Filter</button>
+        <a href="{{ route('admin.laporan.export', ['tanggal_mulai' => $tanggalMulai, 'tanggal_akhir' => $tanggalAkhir]) }}" class="btn btn-success"><i class="bi bi-download"></i> Export Excel</a>
+    </div>
+</form>
 
     <div class="row mb-4">
         <div class="col-md-3">

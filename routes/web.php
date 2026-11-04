@@ -10,6 +10,7 @@ use App\Http\Controllers\PembayaranController;
 use App\Http\Controllers\LaporanController;
 use App\Http\Controllers\PasienAuthController;
 use App\Http\Controllers\PasienBookingController;
+use App\Http\Controllers\ApotekerController;
 
 Route::get('/', function () {
     return view('welcome_klinik');
@@ -33,8 +34,15 @@ Route::middleware(['auth', 'role:admin'])->prefix('admin')->group(function () {
     Route::resource('pasien', PasienController::class)->names('admin.pasien');
     Route::resource('antrian', AntrianController::class)->names('admin.antrian');
     Route::patch('antrian/{antrian}/status', [AntrianController::class, 'updateStatus'])->name('admin.antrian.updateStatus');
+    Route::get('/obat/edit-harga', [ObatController::class, 'editHargaMassal'])->name('admin.obat.edit_harga');
+    Route::post('/obat/edit-harga', [ObatController::class, 'updateHargaMassal'])->name('admin.obat.update_harga');
+    Route::get('/obat/import', [ObatController::class, 'importForm'])->name('admin.obat.import');
+    Route::post('/obat/import', [ObatController::class, 'import'])->name('admin.obat.import.store');
     Route::resource('obat', ObatController::class)->names('admin.obat');
     Route::get('/laporan', [LaporanController::class, 'index'])->name('admin.laporan');
+    Route::get('/laporan', [LaporanController::class, 'index'])->name('admin.laporan');
+    Route::get('/laporan/export', [LaporanController::class, 'export'])->name('admin.laporan.export');
+
 });
 
 // Dokter
@@ -60,12 +68,15 @@ Route::middleware(['auth', 'role:kasir'])->prefix('kasir')->group(function () {
 
 // Apoteker
 Route::middleware(['auth', 'role:apoteker'])->prefix('apoteker')->group(function () {
-    Route::get('/dashboard', fn() => view('apoteker.dashboard'))->name('apoteker.dashboard');
+    Route::get('/dashboard', [ApotekerController::class, 'dashboard'])->name('apoteker.dashboard');
+    Route::get('/obat', [ApotekerController::class, 'obat'])->name('apoteker.obat');
+    Route::get('/obat/{obat}/tambah-stok', [ApotekerController::class, 'tambahStok'])->name('apoteker.tambah_stok');
+    Route::post('/obat/{obat}/tambah-stok', [ApotekerController::class, 'simpanStok'])->name('apoteker.simpan_stok');
+    Route::get('/resep', [ApotekerController::class, 'resep'])->name('apoteker.resep');
+    Route::get('/resep/{rekamMedis}/detail', [ApotekerController::class, 'detailResep'])->name('apoteker.detail_resep');
 });
 
-// Pasien - Auth (tanpa login dulu)
-Route::get('/pasien/register', [PasienAuthController::class, 'showRegister'])->name('pasien.register');
-Route::post('/pasien/register', [PasienAuthController::class, 'register'])->name('pasien.register.store');
+
 
 // Pasien - Setelah login
 Route::middleware(['auth', 'role:pasien'])->prefix('pasien')->group(function () {

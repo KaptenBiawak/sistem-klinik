@@ -31,12 +31,12 @@ class AuthenticatedSessionController extends Controller
         $role = auth()->user()->role;
 
         return match($role) {
-            'admin'     => redirect('/admin/dashboard'),
-            'dokter'    => redirect('/dokter/dashboard'),
-            'kasir'     => redirect('/kasir/dashboard'),
-            'apoteker'  => redirect('/apoteker/dashboard'),
-            'pasien'    => redirect('/pasien/dashboard'),
-            default     => redirect('/dashboard'),
+            'admin'    => redirect('/admin/dashboard'),
+            'dokter'   => redirect('/dokter/dashboard'),
+            'kasir'    => redirect('/kasir/dashboard'),
+            'apoteker' => redirect('/apoteker/dashboard'),
+            'pasien'   => redirect('/pasien/dashboard'),
+            default    => redirect('/dashboard'),
         };
     }
 

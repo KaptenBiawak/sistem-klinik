@@ -4,6 +4,8 @@
 
 @section('content')
     <a href="{{ route('admin.obat.create') }}" class="btn btn-primary mb-3"><i class="bi bi-plus-circle"></i> Tambah Obat</a>
+    <a href="{{ route('admin.obat.import') }}" class="btn btn-success mb-3 ms-2"><i class="bi bi-upload"></i> Import CSV/Excel</a>
+    <a href="{{ route('admin.obat.edit_harga') }}" class="btn btn-warning mb-3 ms-2"><i class="bi bi-currency-dollar"></i> Edit Harga Massal</a>
 
     <div class="card p-3">
         <table class="table table-hover align-middle mb-0">

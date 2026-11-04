@@ -10,13 +10,11 @@ class PembayaranController extends Controller
 {
     public function index()
     {
-        // Antrian yang sudah selesai diperiksa tapi belum ada pembayaran
         $antrians = Antrian::where('status', 'selesai')
             ->whereDoesntHave('pembayaran')
             ->with('pasien', 'dokter')
             ->get();
 
-        // Riwayat pembayaran yang sudah lunas
         $pembayarans = Pembayaran::with('antrian.pasien')->latest()->paginate(10);
 
         return view('kasir.dashboard', compact('antrians', 'pembayarans'));
@@ -26,7 +24,7 @@ class PembayaranController extends Controller
     {
         $antrian->load('rekamMedis.reseps.obat');
 
-        $biayaPeriksa = 50000; // biaya periksa tetap, bisa disesuaikan
+        $biayaPeriksa = 50000;
 
         $biayaObat = 0;
         if ($antrian->rekamMedis) {

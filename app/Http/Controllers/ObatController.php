@@ -4,6 +4,8 @@ namespace App\Http\Controllers;
 
 use App\Models\Obat;
 use Illuminate\Http\Request;
+use Maatwebsite\Excel\Facades\Excel;
+use App\Imports\ObatImport;
 
 class ObatController extends Controller
 {
@@ -32,6 +34,11 @@ class ObatController extends Controller
         return redirect()->route('admin.obat.index')->with('success', 'Obat berhasil ditambahkan!');
     }
 
+    public function show(Obat $obat)
+    {
+        return redirect()->route('admin.obat.index');
+    }
+
     public function edit(Obat $obat)
     {
         return view('admin.obat.edit', compact('obat'));
@@ -56,4 +63,34 @@ class ObatController extends Controller
         $obat->delete();
         return redirect()->route('admin.obat.index')->with('success', 'Obat berhasil dihapus!');
     }
+
+    public function importForm()
+    {
+        return view('admin.obat.import');
+    }
+
+    public function import(Request $request)
+    {
+        $request->validate([
+            'file' => 'required|mimes:csv,xlsx,xls|max:2048',
+        ]);
+
+        Excel::import(new ObatImport, $request->file('file'));
+
+        return redirect()->route('admin.obat.index')->with('success', 'Data obat berhasil diimport!');
+    }
+    public function editHargaMassal()
+{
+    $obats = Obat::orderBy('nama')->get();
+    return view('admin.obat.edit_harga', compact('obats'));
+}
+
+public function updateHargaMassal(Request $request)
+{
+    foreach ($request->harga as $id => $harga) {
+        Obat::where('id', $id)->update(['harga' => $harga ?: 0]);
+    }
+
+    return redirect()->route('admin.obat.index')->with('success', 'Harga obat berhasil diperbarui!');
+}
 }
